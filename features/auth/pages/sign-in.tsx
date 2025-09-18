@@ -1,6 +1,24 @@
+import { useForm, type FieldValues } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { SignInSchema } from "../schemas";
+import { wait } from "@/libs/utils";
+import { FormControl, SubmitButton } from "@/components/forms";
 import { Link } from "react-router";
 
 function SignIn() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(SignInSchema.schema),
+  });
+
+  const onSubmit = async (data: FieldValues) => {
+    await wait();
+    console.log(data);
+  };
+
   return (
     <>
       <div className="text-center">
@@ -8,42 +26,26 @@ function SignIn() {
         <p className="text-base-content/70">Sign in to access your account</p>
       </div>
 
-      <form className="mt-6 space-y-4">
-        <div className="form-control">
-          <label className="label">
-            <span className="label-text">Email Address</span>
-          </label>
-          <input
-            type="email"
-            placeholder="you@example.com"
-            className="input input-bordered w-full"
-            required
-          />
-        </div>
+      <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)}>
+        <FormControl
+          errors={errors}
+          defaultValue="admin@domain.com"
+          options={SignInSchema.email}
+          register={register}
+          className="input-bordered w-full"
+        />
 
-        <div className="form-control">
-          <label className="label">
-            <span className="label-text">Password</span>
-          </label>
-          <input
-            type="password"
-            placeholder="••••••••"
-            className="input input-bordered w-full"
-            required
-          />
-          <label className="label">
-            <Link
-              to="/password-recovery"
-              className="label-text-alt link link-hover"
-            >
-              Forgot password?
-            </Link>
-          </label>
-        </div>
+        <FormControl
+          errors={errors}
+          defaultValue="Admin@123"
+          options={SignInSchema.password}
+          register={register}
+          className="input-bordered w-full"
+        />
 
-        <button type="submit" className="btn btn-primary w-full">
+        <SubmitButton submitting={isSubmitting} className="btn-primary w-full">
           Sign In
-        </button>
+        </SubmitButton>
       </form>
 
       <div className="divider my-6">OR CONTINUE WITH</div>
@@ -74,9 +76,9 @@ function SignIn() {
       </div>
       <p className="mt-6 text-center text-sm">
         Don't have an account?&nbsp;
-        <a href="/sign-up" className="font-medium link link-primary">
+        <Link to="/sign-up" className="font-medium link link-primary">
           Sign Up
-        </a>
+        </Link>
       </p>
     </>
   );

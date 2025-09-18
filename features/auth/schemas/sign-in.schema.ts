@@ -1,6 +1,6 @@
 import type { InputFieldOptions } from "@/types";
 import type { FieldValues } from "react-hook-form";
-import yup from "yup";
+import * as yup from "yup";
 
 export const SignInSchema: {
   email: InputFieldOptions;
