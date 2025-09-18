@@ -1,18 +1,12 @@
-import { Button } from "@/components/ui";
-import type { Route } from "./+types/home";
+import Home from "@/features/home/page/home";
 
-export function meta({}: Route.MetaArgs) {
+export function meta() {
   return [
-    { title: "Project Application" },
+    { title: "Services Application" },
     { name: "description", content: "Project Application Descrition" },
   ];
 }
 
-export default function Home() {
-  return (
-    <>
-      <h1>Hello World !</h1>
-      <Button />
-    </>
-  );
+export default function HomePage() {
+  return <Home />;
 }

@@ -1,0 +1,26 @@
+import type { InputFieldOptions } from "@/types";
+import type { FieldValues } from "react-hook-form";
+import yup from "yup";
+
+export const SignInSchema: {
+  email: InputFieldOptions;
+  password: InputFieldOptions;
+  schema: yup.ObjectSchema<FieldValues, yup.AnyObject, FieldValues, "">;
+} = {
+  email: {
+    name: "email",
+    type: "email",
+    label: "Email",
+    placeholder: "Adresse email",
+  },
+  password: {
+    name: "password",
+    type: "password",
+    label: "Mot de passe",
+    placeholder: "",
+  },
+  schema: yup.object({
+    username: yup.string().email().required(),
+    password: yup.string().min(6).max(255).required(),
+  }),
+};
