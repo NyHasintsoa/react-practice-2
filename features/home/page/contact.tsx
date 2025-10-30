@@ -7,20 +7,6 @@ const Contact = () => {
     <div className="min-h-screen">
       <Header />
 
-      {/* Hero Section */}
-      <section className="hero min-h-screen bg-gradient-to-br from-primary to-secondary pt-20">
-        <div className="hero-content text-center text-neutral-content">
-          <div className="max-w-4xl">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Get In Touch
-            </h1>
-            <p className="text-xl md:text-2xl mb-8">
-              Ready to transform your business? Let's start the conversation
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Contact Section */}
       <section className="py-20 bg-base-100">
         <div className="container mx-auto px-6">

@@ -10,6 +10,9 @@ import { Toaster } from "react-hot-toast";
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { AuthStatus, useAuth } from "@/hooks/useAuth";
+import { useEffect } from "react";
+import ErrorPage from "@/features/error/page";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -26,7 +29,7 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-theme="corporate">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,9 +46,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const { status, authenticate } = useAuth();
+
+  useEffect(() => {
+    authenticate();
+  }, [authenticate]);
+
+  if (status === AuthStatus.Unknown) {
+    return (
+      <div className="h-screen flex items-center justify-center">
+        <span className="loading loading-ring w-2xs"></span>
+      </div>
+    );
+  }
+
   return (
     <>
-      <Toaster position={"top-right"} reverseOrder={false} gutter={10} />
+      <Toaster position={"bottom-right"} reverseOrder={false} gutter={10} />
       <Outlet />
     </>
   );
@@ -67,15 +84,5 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     stack = error.stack;
   }
 
-  return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
-      )}
-    </main>
-  );
+  return <ErrorPage message={message} details={details} stack={stack} />;
 }

@@ -1,6 +1,7 @@
+import { Logo } from "@/components/ui";
 import { cn } from "@/libs/utils";
-import { UserCircle } from "lucide-react";
 import { Link, useLocation } from "react-router";
+import UserDropdown from "./user-dropdown";
 
 function Header() {
   const { pathname } = useLocation();
@@ -13,16 +14,11 @@ function Header() {
 
   return (
     <header className="fixed w-full bg-base-100 shadow-md z-50">
-      <nav className="container mx-auto px-6 py-4">
+      <nav className="container mx-auto px-6">
         <div className="navbar">
           <div className="navbar-start">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">DS</span>
-              </div>
-              <span className="font-bold text-xl text-primary transition-all duration-100">
-                DigitalSuite
-              </span>
+            <Link to="/">
+              <Logo />
             </Link>
           </div>
 
@@ -42,16 +38,26 @@ function Header() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <details>
+                  <summary>Parent</summary>
+                  <ul className="p-2 w-48">
+                    <li>
+                      <a>Submenu 1</a>
+                    </li>
+                    <li>
+                      <a>Submenu 2</a>
+                    </li>
+                  </ul>
+                </details>
+              </li>
             </ul>
           </div>
 
           <div className="navbar-end">
-            <Link to="/admin" className="btn btn-sm btn-primary mb-0">
-              <UserCircle className="sm:me-2" />
-              <span className="hidden sm:inline">Admin</span>
-            </Link>
+            <UserDropdown />
 
-            <div className="dropdown dropdown-end lg:hidden">
+            <div className="dropdown dropdown-end lg:hidden md:ms-3 sm:ms-2">
               <label tabIndex={0} className="btn btn-ghost btn-circle">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -77,6 +83,20 @@ function Header() {
                     <Link to={item.href}>{item.title}</Link>
                   </li>
                 ))}
+                <li>
+                  <a>Parent</a>
+                  <ul className="p-2">
+                    <li>
+                      <a>Submenu 1</a>
+                    </li>
+                    <li>
+                      <a>Submenu 2</a>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a>Item 3</a>
+                </li>
               </ul>
             </div>
           </div>

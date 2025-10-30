@@ -1,12 +1,13 @@
 import { LayoutGridIcon } from "lucide-react";
 import type { BreadcrumbItem, LinkIconItem, UserInfo } from "@/types";
+import type { NotificationItem } from "@/features/admin/types";
 
 export const navItems: LinkIconItem[] = [
   { icon: LayoutGridIcon, label: "Dashboard", href: "/admin" },
   { icon: LayoutGridIcon, label: "Services", href: "/admin/services" },
 ];
 
-export const notificationList = [
+export const notificationList: Array<NotificationItem> = [
   {
     id: 1,
     message: "New service deployment completed",

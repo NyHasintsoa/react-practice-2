@@ -12,8 +12,8 @@ export default [
   layout("routes/auth/layout.tsx", [
     route("sign-in", "routes/auth/sign-in.tsx"),
     route("sign-up", "routes/auth/sign-up.tsx"),
-    route("password-recovery", "routes/auth/password-recovery.tsx"),
-    route("password-update", "routes/auth/password-update.tsx"),
+    route("forgot-password", "routes/auth/forgot-password.tsx"),
+    route("password-update/:token", "routes/auth/password-update.tsx"),
   ]),
   layout("routes/admin/layout.tsx", [
     route("admin", "routes/admin/dashboard.tsx"),

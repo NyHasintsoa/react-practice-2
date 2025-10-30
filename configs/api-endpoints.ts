@@ -1,8 +1,10 @@
 export const API_ENDPOINTS = {
   AUTH: {
     REQUEST_PREFIX: "/auth",
-    SIGNIN: "/sign-in",
-    REGISTER: "/register",
+    SIGN_IN: "/sign-in",
+    SIGN_UP: "/sign-up",
+    FORGOT_PASSWORD: "/forgot-password",
+    RESET_PASSWORD: (token: string) => `/reset-password/${token}`,
     REFRESH_TOKEN: "/refresh",
     LOGOUT: "/logout",
     ME: "/me",

@@ -7,6 +7,13 @@ export type SettingsTabs = {
   tabName: string
 }
 
+export interface NotificationItem {
+  id: number;
+  message: string;
+  time: string;
+  read: boolean;
+}
+
 export type ThemeTabs = {
   value: Theme,
   icon: LucideIcon,

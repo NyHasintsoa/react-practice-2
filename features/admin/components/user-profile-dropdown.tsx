@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/useAuth";
 import { useInitials } from "@/hooks/useInitials";
 import { cn } from "@/libs/utils";
 import type { UserInfo } from "@/types";
@@ -11,6 +12,7 @@ function UserProfileDropdown({
   user: UserInfo;
   className?: string;
 }) {
+  const { logout } = useAuth();
   const getInitials = useInitials();
 
   return (
@@ -32,10 +34,10 @@ function UserProfileDropdown({
           </Link>
         </li>
         <li className="hover:bg-red-500/40 rounded-md">
-          <a href="#">
+          <button type="button" onClick={logout}>
             <LogOut size={16} />
             Logout
-          </a>
+          </button>
         </li>
       </ul>
     </div>

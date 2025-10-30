@@ -2,40 +2,14 @@ import Footer from "@/components/layouts/footer";
 import PricingSection from "../components/pricing";
 import Header from "@/components/layouts/header";
 import { BanIcon } from "lucide-react";
+import HomeCarousel from "@/features/home/components/home-carousel";
 
 const Home = () => {
   return (
     <div className="min-h-screen">
       <Header />
 
-      {/* Hero Section */}
-      <section className="hero min-h-screen bg-gradient-to-br from-primary to-secondary pt-20">
-        <div className="hero-content text-center text-neutral-content">
-          <div className="max-w-4xl">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Premium Services for Your Business
-            </h1>
-            <p className="text-xl md:text-2xl mb-8">
-              Transform your business with our expert services designed to drive
-              growth and success
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a
-                href="#services"
-                className="btn btn-primary bg-base-100 text-primary hover:bg-base-200"
-              >
-                Our Services
-              </a>
-              <a
-                href="#pricing"
-                className="btn btn-outline btn-primary border-2 border-base-100 text-base-100 hover:bg-base-100 hover:text-primary"
-              >
-                View Pricing
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeCarousel />
 
       {/* Services Section */}
       <section id="services" className="py-20 bg-base-200">

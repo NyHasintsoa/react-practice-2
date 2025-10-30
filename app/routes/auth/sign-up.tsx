@@ -1,4 +1,4 @@
-import { Register } from "@/features/auth/pages";
+import { SignUp } from "@/features/auth/pages";
 
 export function meta() {
   return [
@@ -8,7 +8,7 @@ export function meta() {
 }
 
 function SignUpPage() {
-  return <Register />;
+  return <SignUp />;
 }
 
 export default SignUpPage;
