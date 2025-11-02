@@ -9,6 +9,7 @@ export const API_ENDPOINTS = {
     LOGOUT: "/logout",
     ME: "/me",
     CONFIRM_EMAIL: "/confirm-email",
+    PROFILE: "/profile",
   },
   TEST: {
     MAIN: "/test",

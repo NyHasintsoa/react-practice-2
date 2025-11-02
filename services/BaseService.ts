@@ -186,13 +186,4 @@ export abstract class BaseService {
   getToken(): string | null {
     return localStorage.getItem(JWT_STORAGE_KEY);
   }
-
-  isAuthenticated(): boolean {
-    return !!this.getToken();
-  }
-
-  logout(): void {
-    this.#clearAuthTokens();
-    window.location.href = "/sign-in";
-  }
 }

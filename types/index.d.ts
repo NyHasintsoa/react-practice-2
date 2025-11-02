@@ -37,6 +37,7 @@ export interface UserInfo {
   fullName: string;
   roles: Array<string>;
   createdAt: string;
+  phone: string;
 }
 
 export type Params = Partial<

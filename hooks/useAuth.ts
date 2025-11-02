@@ -117,6 +117,7 @@ function useAuth() {
     signUp,
     logout,
     authenticate,
+    setAccount,
     account,
     status,
     isAuthenticated: account != null,
