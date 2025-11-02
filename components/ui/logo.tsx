@@ -8,7 +8,7 @@ function Logo() {
         DigitalSuite
       </span>
     </div>
-  )
+  );
 }
 
-export default Logo
+export default Logo;

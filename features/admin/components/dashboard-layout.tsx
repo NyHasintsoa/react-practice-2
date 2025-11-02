@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import React, { type ReactNode } from "react";
 import { dashboardBreadcrumbs, userInfo } from "@/features/admin/constants";
 import { navItems } from "@/features/admin/constants";
 import { cn } from "@/libs/utils";
@@ -81,29 +81,46 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
             {/* Main navigation items */}
             <nav className={cn("space-y-2", !isMobile && "flex-grow")}>
               {navItems.map((item, index) => (
-                <Link
+                <div
                   key={index}
-                  to={item.href}
                   className={cn(
-                    "flex items-center py-3 text-base-content hover:bg-primary/10 rounded-lg transition-colors duration-200",
-                    pathname === item.href
-                      ? "px-2 bg-primary/10 hover:bg-primary/30 border-l-4 border-primary"
-                      : "px-3",
+                    "space-y-2 flex flex-col border-t border-gray-200 first:border-t-0 first:pt-0 first:mt-0 dark:border-neutral-700",
+                    !sidebarOpen && "pt-2",
                   )}
                 >
-                  <span className="w-5 h-5">
-                    <item.icon />
-                  </span>
-                  {/* Hide label when sidebar is collapsed on desktop */}
-                  <span
-                    className={cn(
-                      "mx-4 font-medium transition-all duration-300",
-                      sidebarOpen || isMobile ? "" : "w-0 hidden",
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                </Link>
+                  {sidebarOpen && (
+                    <span className="block ps-2.5 my-2 font-medium text-xs uppercase text-gray-500 dark:text-neutral-500">
+                      {item.name}
+                    </span>
+                  )}
+
+                  {/* All Links in the item */}
+                  {item.links.map((link, index) => (
+                    <Link
+                      onClick={toggleMobileMenu}
+                      key={index}
+                      to={link.href}
+                      className={cn(
+                        "flex items-center py-2 text-base-content hover:bg-primary/10 rounded-lg transition-colors duration-200",
+                        pathname === link.href
+                          ? "px-2 bg-primary/10 hover:bg-primary/30 border-l-4 border-primary"
+                          : "px-3",
+                      )}
+                    >
+                      <link.icon className="shrink-0 size-5" />
+
+                      {/* Hide label when sidebar is collapsed on desktop */}
+                      <span
+                        className={cn(
+                          "mx-4 font-medium transition-all duration-300",
+                          sidebarOpen || isMobile ? "" : "w-0 hidden",
+                        )}
+                      >
+                        {link.label}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               ))}
             </nav>
           </div>
@@ -119,7 +136,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
       >
         {/* Sticky Header */}
         <header className="sticky top-0 bg-base-100 shadow-sm z-30">
-          <div className="flex flex-col md:flex-row md:items-center justify-between md:px-6 px-4 py-3">
+          <div className="flex sm:flex-row md:items-center justify-between md:px-6 px-4 py-3">
             <div className="flex items-center">
               {/* Sidebar toggler - moved to header */}
               {!isMobile && (
@@ -139,9 +156,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
               />
             </div>
             <div className="flex items-center space-x-2 md:space-x-4 mt-4 md:mt-0">
-              <NotificationDropdown
-                className={isMobile ? "dropdown-start" : "dropdown-end"}
-              />
+              <NotificationDropdown className={"dropdown-end w-full"} />
               <UserProfileDropdown
                 user={userInfo}
                 className="hidden md:block"

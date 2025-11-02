@@ -35,7 +35,7 @@ const SettingsTab = () => {
                     "flex items-center rounded-md px-3.5 py-1.5 transition-colors cursor-pointer",
                     theme === tabs.value
                       ? "shadow-xs bg-primary"
-                      : "bg-primary/20"
+                      : "bg-primary/20",
                   )}
                 >
                   <tabs.icon size={24} className="-ml-1 h-4 w-4" />

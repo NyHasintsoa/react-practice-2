@@ -42,7 +42,7 @@ const PasswordTab = () => {
         </div>
 
         <div className="flex justify-end">
-          <button className="btn btn-primary">Add Payment Method</button>
+          <button className="btn btn-primary">Update Password</button>
         </div>
       </div>
     </div>

@@ -44,6 +44,8 @@ export const SignUpSchema: {
     fullname: yup.string().required().min(6),
     password: yup.string().required().min(6),
     confirmPassword: yup.string().required().min(6),
-    agreeTerms: yup.boolean().isTrue("Veuillez accepter les termes et conditions")
+    agreeTerms: yup
+      .boolean()
+      .isTrue("Veuillez accepter les termes et conditions"),
   }),
 };

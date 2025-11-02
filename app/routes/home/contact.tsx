@@ -1,4 +1,4 @@
-import Home from "@/features/home/page/home";
+import { Contact } from "@/features/home/page";
 
 export function meta() {
   return [
@@ -7,6 +7,8 @@ export function meta() {
   ];
 }
 
-export default function HomePage() {
-  return <Home />;
+function ContactPage() {
+  return <Contact />;
 }
+
+export default ContactPage;

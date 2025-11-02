@@ -13,6 +13,7 @@ import "./app.css";
 import { AuthStatus, useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 import ErrorPage from "@/features/error/page";
+import { ConfirmContextProvider } from "@/contexts/confirm-context";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -37,7 +38,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <ConfirmContextProvider>{children}</ConfirmContextProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -59,7 +60,6 @@ export default function App() {
       </div>
     );
   }
-
   return (
     <>
       <Toaster position={"bottom-right"} reverseOrder={false} gutter={10} />

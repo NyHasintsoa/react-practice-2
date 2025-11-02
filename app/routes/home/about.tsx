@@ -1,4 +1,4 @@
-import Contact from "@/features/home/page/contact";
+import { About } from "@/features/home/page";
 
 export function meta() {
   return [
@@ -7,8 +7,8 @@ export function meta() {
   ];
 }
 
-function ContactPage() {
-  return <Contact />;
+function AboutPage() {
+  return <About />;
 }
 
-export default ContactPage;
+export default AboutPage;

@@ -1,4 +1,4 @@
-import type { InputFieldOptions } from "@/types"
+import type { InputFieldOptions } from "@/types";
 import type { FieldValues } from "react-hook-form";
 import * as yup from "yup";
 
@@ -11,16 +11,16 @@ export const UpdatePasswordSchema: {
     label: "Nouveau mot de passe",
     name: "newPassword",
     type: "password",
-    placeholder: "••••••••"
+    placeholder: "••••••••",
   },
   confirmPassword: {
     label: "Confirmation mot de passe",
     name: "confirmPassword",
     type: "password",
-    placeholder: "••••••••"
+    placeholder: "••••••••",
   },
   schema: yup.object({
     newPassword: yup.string().min(6).max(255).required(),
     confirmPassword: yup.string().min(6).max(255).required(),
   }),
-}
+};

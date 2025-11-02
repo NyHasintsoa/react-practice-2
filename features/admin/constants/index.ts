@@ -1,10 +1,25 @@
-import { LayoutGridIcon } from "lucide-react";
+import { LayoutGridIcon, Users2 } from "lucide-react";
 import type { BreadcrumbItem, LinkIconItem, UserInfo } from "@/types";
 import type { NotificationItem } from "@/features/admin/types";
 
-export const navItems: LinkIconItem[] = [
-  { icon: LayoutGridIcon, label: "Dashboard", href: "/admin" },
-  { icon: LayoutGridIcon, label: "Services", href: "/admin/services" },
+export const navItems: Array<{
+  name: string;
+  links: LinkIconItem[];
+}> = [
+  {
+    name: "Page",
+    links: [
+      { icon: LayoutGridIcon, label: "Dashboard", href: "/admin" },
+      { icon: LayoutGridIcon, label: "Services", href: "/admin/services" },
+    ],
+  },
+  {
+    name: "Administration",
+    links: [
+      { icon: Users2, label: "Users", href: "/admin/users" },
+      { icon: LayoutGridIcon, label: "Others", href: "/admin/others" },
+    ],
+  },
 ];
 
 export const notificationList: Array<NotificationItem> = [

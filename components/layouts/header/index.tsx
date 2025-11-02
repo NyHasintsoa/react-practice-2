@@ -13,7 +13,7 @@ function Header() {
   ];
 
   return (
-    <header className="fixed w-full bg-base-100 shadow-md z-50">
+    <header className="fixed top-0 w-full bg-base-100 shadow-md z-50">
       <nav className="container mx-auto px-6">
         <div className="navbar">
           <div className="navbar-start">
@@ -31,7 +31,7 @@ function Header() {
                     className={cn(
                       pathname === item.href
                         ? "bg-primary text-white"
-                        : "text-base-content hover:text-primary transition-colors"
+                        : "text-base-content hover:text-primary transition-colors",
                     )}
                   >
                     {item.title}

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "react-multi-carousel/lib/styles.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -7,4 +6,8 @@
   /* themes: light --default, dim --prefersdark; */
   themes: all;
   logs: true;
+}
+
+@utility btn {
+  @apply rounded-xl;
 }

@@ -1,3 +1,5 @@
+import type { ConfirmDialog } from "@/components/confirm";
+import type { ComponentProps } from "react";
 import type { RegisterOptions } from "react-hook-form";
 
 export interface LinkIconItem {
@@ -36,3 +38,21 @@ export interface UserInfo {
   roles: Array<string>;
   createdAt: string;
 }
+
+export type Params = Partial<
+  Omit<ComponentProps<typeof ConfirmDialog>, "open" | "onConfirm" | "onCancel">
+>;
+
+export interface IconConfig {
+  colors: string;
+  icon: React.ReactNode;
+}
+
+export type ModalType =
+  | "success"
+  | "warning"
+  | "error"
+  | "info"
+  | "question"
+  | "lock"
+  | "settings";

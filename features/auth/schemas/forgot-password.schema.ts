@@ -7,12 +7,12 @@ export const ForgotPasswordSchema: {
   schema: yup.ObjectSchema<FieldValues, yup.AnyObject, FieldValues, "">;
 } = {
   email: {
-    name: 'email',
-    label: 'Adresse email',
-    type: 'email',
-    placeholder: 'your.email@example.com'
+    name: "email",
+    label: "Adresse email",
+    type: "email",
+    placeholder: "your.email@example.com",
   },
   schema: yup.object({
     email: yup.string().email().required(),
   }),
-}
+};

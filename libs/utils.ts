@@ -7,14 +7,14 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export const wait = (duration: number = 1000) => {
-  return new Promise((resolve,) => {
+  return new Promise((resolve) => {
     window.setTimeout(resolve, duration);
-  })
-}
+  });
+};
 
 export class ApiError extends Error {
   statusCode: number;
-  data: ApiResponse<unknown>
+  data: ApiResponse<unknown>;
 
   constructor(statusCode: number, data: ApiResponse<unknown>) {
     super();

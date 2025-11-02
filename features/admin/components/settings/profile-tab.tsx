@@ -1,12 +1,32 @@
+import useConfirm from "@/hooks/useConfirm";
 import {
   HardDriveUploadIcon,
+  Image,
   MessageCircleWarning,
   Trash2Icon,
-  User2,
   UserRoundXIcon,
 } from "lucide-react";
 
 const ProfileTab = () => {
+  const { confirm } = useConfirm();
+
+  const deleteAccount = async () => {
+    if (
+      await confirm({
+        modalType: "warning",
+        title: "Delete User Account ?",
+        content: "Do you really want to delete your account?",
+        confirmLabel: "Delete Account",
+      })
+    ) {
+      console.log(
+        "\n###########################################\n",
+        "User Deleted Successfully",
+        "\n###########################################\n",
+      );
+    }
+  };
+
   return (
     <>
       <div className="card bg-base-100 rounded-lg shadow-md p-6">
@@ -14,8 +34,8 @@ const ProfileTab = () => {
 
         <div className="card-body flex flex-col md:flex-row items-center mb-6">
           <div className="mb-4 md:mb-0 md:mr-6">
-            <div className="w-20 h-20 rounded-full bg-primary text-primary-content flex items-center justify-center">
-              <User2 size={60} />
+            <div className="w-20 h-20 shrink-0 rounded-full flex items-center justify-center text-gray-400 border-2 border-gray-300 border-dotted dark:border-neutral-700 dark:text-neutral-600">
+              <Image className="shrink-0 size-7" strokeWidth={1} />
             </div>
           </div>
           <div className="flex space-x-2">
@@ -23,7 +43,7 @@ const ProfileTab = () => {
               <HardDriveUploadIcon size={20} />
               Upload New Photo
             </button>
-            <button className="btn btn-warning">
+            <button className="btn btn-outline btn-error">
               <Trash2Icon size={20} />
               Delete
             </button>
@@ -98,7 +118,11 @@ const ProfileTab = () => {
         </div>
 
         <div className="flex justify-end">
-          <button className="btn bg-red-600">
+          <button
+            onClick={deleteAccount}
+            type="button"
+            className="btn bg-red-600"
+          >
             <UserRoundXIcon size={20} />
             Delete Account
           </button>

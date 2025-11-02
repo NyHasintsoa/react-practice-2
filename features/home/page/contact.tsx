@@ -1,12 +1,8 @@
-import Footer from "@/components/layouts/footer";
-import Header from "@/components/layouts/header";
 import { InfoIcon, MapIcon } from "lucide-react";
 
 const Contact = () => {
   return (
-    <div className="min-h-screen">
-      <Header />
-
+    <>
       {/* Contact Section */}
       <section className="py-20 bg-base-100">
         <div className="container mx-auto px-6">
@@ -162,9 +158,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

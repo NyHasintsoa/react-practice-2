@@ -21,7 +21,7 @@ function PasswordUpdate() {
     try {
       const { success } = await authService.updatePassword(
         token ?? "token-here",
-        data
+        data,
       );
       if (success) {
         toast.success("Mot de passe modifié avec succès !");

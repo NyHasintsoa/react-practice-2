@@ -52,14 +52,14 @@ export default function PricingSection() {
                   ? "rounded-t-3xl sm:rounded-b-none lg:rounded-tr-none lg:rounded-bl-3xl"
                   : "sm:rounded-t-none lg:rounded-tr-3xl lg:rounded-bl-none",
               "rounded-3xl p-8 ring-1 sm:p-10",
-              "transition-all duration-300 hover:shadow-2xl"
+              "transition-all duration-300 hover:shadow-2xl",
             )}
           >
             <h3
               id={tier.id}
               className={cn(
                 tier.featured ? "text-primary" : "text-primary",
-                "text-lg font-semibold"
+                "text-lg font-semibold",
               )}
             >
               {tier.name}
@@ -68,7 +68,7 @@ export default function PricingSection() {
               <span
                 className={cn(
                   tier.featured ? "text-base-content" : "text-base-content",
-                  "text-5xl font-bold tracking-tight"
+                  "text-5xl font-bold tracking-tight",
                 )}
               >
                 {tier.priceMonthly}
@@ -78,7 +78,7 @@ export default function PricingSection() {
                   tier.featured
                     ? "text-base-content/70"
                     : "text-base-content/70",
-                  "text-base"
+                  "text-base",
                 )}
               >
                 /month
@@ -87,7 +87,7 @@ export default function PricingSection() {
             <p
               className={cn(
                 tier.featured ? "text-base-content/80" : "text-base-content/80",
-                "mt-6 text-base"
+                "mt-6 text-base",
               )}
             >
               {tier.description}
@@ -96,7 +96,7 @@ export default function PricingSection() {
               role="list"
               className={cn(
                 tier.featured ? "text-base-content/80" : "text-base-content/80",
-                "mt-8 space-y-3 text-sm sm:mt-10"
+                "mt-8 space-y-3 text-sm sm:mt-10",
               )}
             >
               {tier.features.map((feature) => (
@@ -105,7 +105,7 @@ export default function PricingSection() {
                     aria-hidden="true"
                     className={cn(
                       tier.featured ? "text-primary" : "text-primary",
-                      "h-6 w-5 flex-none"
+                      "h-6 w-5 flex-none",
                     )}
                   />
                   {feature}
@@ -119,7 +119,7 @@ export default function PricingSection() {
                 tier.featured
                   ? "btn btn-primary text-primary-content hover:btn-primary-focus"
                   : "btn btn-outline btn-primary hover:btn-primary hover:text-primary-content",
-                "mt-8 block rounded-md px-3.5 py-2.5 text-center text-sm font-semibold sm:mt-10"
+                "mt-8 block rounded-md px-3.5 py-2.5 text-center text-sm font-semibold sm:mt-10",
               )}
             >
               Get started today

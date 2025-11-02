@@ -11,7 +11,7 @@ function NotificationDropdownItem({
     <li
       className={cn(
         "relative group w-full flex gap-x-5 text-start dark:bg-neutral-800 p-5",
-        !notification.read && "bg-gray-100"
+        !notification.read && "bg-gray-100",
       )}
     >
       <div className="relative shrink-0">

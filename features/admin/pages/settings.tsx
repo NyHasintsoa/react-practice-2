@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import {
   ProfileTab,
@@ -40,7 +40,7 @@ function Settings() {
   };
 
   return (
-    <div className="bg-base-300 min-h-screen rounded-2xl">
+    <div className="bg-base-300 rounded-2xl">
       <div className="container mx-auto px-4 py-8">
         <div className="bg-base-100 rounded-lg shadow-md p-4 mb-5">
           <div className="flex flex-col md:flex-row justify-center gap:0 md:gap-5">

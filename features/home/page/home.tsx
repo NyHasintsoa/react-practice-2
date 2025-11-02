@@ -1,14 +1,10 @@
-import Footer from "@/components/layouts/footer";
 import PricingSection from "../components/pricing";
-import Header from "@/components/layouts/header";
 import { BanIcon } from "lucide-react";
 import HomeCarousel from "@/features/home/components/home-carousel";
 
 const Home = () => {
   return (
-    <div className="min-h-screen">
-      <Header />
-
+    <>
       <HomeCarousel />
 
       {/* Services Section */}
@@ -90,9 +86,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

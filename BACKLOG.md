@@ -16,13 +16,13 @@ Statuses follow the legend below and are updated as development progresses.
 
 ## 🚀 Epic 1 – Authentication
 
-| Task             | Priority | Status | Assignee    | Due Date   | Finish Date | Notes                                                             |
-| ---------------- |:--------:|:------:|:-----------:| ---------- | ----------- | ----------------------------------------------------------------- |
-| Login Process    | 🔥       | ✅      | _Hasintsoa_ | 2025-08-10 | 2025-08-10  | Using `JWT Authentication` and Stock in Cookies                   |
-| Logout Process   | 🔥       | ✅      | _Hasintsoa_ | 2025-09-20 | 2025-09-19  | Revoke token after logout on backend remove token in localstorage |
-| Forgot password  | 🔥       | ✅      | _Hasintsoa_ | 2025-09-20 | 2025-09-19  |                                                                   |
-| Register Process | 🔥       | ✅      | _Hasintsoa_ | 2025-09-22 |             |                                                                   |
-| Refresh token    | 🔥       | 🚧     | _Hasintsoa_ | 2025-09-22 |             | Implement refresh token on remember me                            |
+| Task             | Priority | Status |  Assignee   | Due Date   | Finish Date | Notes                                                             |
+| ---------------- | :------: | :----: | :---------: | ---------- | ----------- | ----------------------------------------------------------------- |
+| Login Process    |    🔥    |   ✅   | _Hasintsoa_ | 2025-08-10 | 2025-08-10  | Using `JWT Authentication` and Stock in Cookies                   |
+| Logout Process   |    🔥    |   ✅   | _Hasintsoa_ | 2025-09-20 | 2025-09-19  | Revoke token after logout on backend remove token in localstorage |
+| Forgot password  |    🔥    |   ✅   | _Hasintsoa_ | 2025-09-20 | 2025-09-19  |                                                                   |
+| Register Process |    🔥    |   ✅   | _Hasintsoa_ | 2025-09-22 |             |                                                                   |
+| Refresh token    |    🔥    |   🚧   | _Hasintsoa_ | 2025-09-22 |             | Implement refresh token on remember me                            |
 
 ---
 

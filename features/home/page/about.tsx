@@ -1,12 +1,8 @@
-import Footer from "@/components/layouts/footer";
-import Header from "@/components/layouts/header";
 import { BanIcon } from "lucide-react";
 
 const About = () => {
   return (
-    <div className="min-h-screen">
-      <Header />
-
+    <>
       {/* Hero Section */}
       <section className="hero min-h-screen bg-gradient-to-br from-primary to-secondary pt-20">
         <div className="hero-content text-center text-neutral-content">
@@ -139,9 +135,7 @@ const About = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

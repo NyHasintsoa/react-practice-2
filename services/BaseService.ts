@@ -14,11 +14,13 @@ type RetryContext = {
   response: Response | undefined;
   error: unknown;
   request: Request;
-}
+};
 
 export abstract class BaseService {
   #requestPrefix: string;
   #backendUrl: string;
+  #isRefreshing = false;
+  #refreshPromise: Promise<string> | null = null;
 
   constructor(requestPrefix: string) {
     this.#backendUrl = BACKEND_API_URL;
@@ -37,91 +39,160 @@ export abstract class BaseService {
     baseUrl: this.#backendUrl + this.#requestPrefix,
     timeout: API_TIMEOUT,
     headers: {
-      "Accept": "application/json",
+      Accept: "application/json",
       "Content-Type": "application/json",
     },
     onRequest: (request: Request) => {
       const token = this.getToken();
-      if (token && this.#isPublicEndpoint(request.url)) {
-        request.headers.set("Authorization", `Bearer ${token}`)
+      if (token && !this.#isPublicEndpoint(request.url)) {
+        request.headers.set("Authorization", `Bearer ${token}`);
       } else {
-        request.headers.delete("Authorization")
+        request.headers.delete("Authorization");
       }
     },
     retry: {
       attempts: API_RETRY_ATTEMPTS,
-      delay: (context) => Math.min(1000 * Math.pow(2, context.attempt - 1), 5000),
+      delay: (context) =>
+        Math.min(1000 * Math.pow(2, context.attempt - 1), 5000),
       when: (context: RetryContext): boolean => {
         const { response } = context;
         if (response) {
-          return this.#retryStatus(response.status)
+          return this.#retryStatus(response.status);
         }
         return false;
       },
     },
-    onRetry: async (context): Promise<void> => {
+    onRetry: async (context: RetryContext): Promise<void> => {
       const { response, request } = context;
-      if (response) {
-        this.#refreshToken(response, request)
+      if (response?.status === 401 && !this.#isPublicEndpoint(request.url)) {
+        await this.#handleTokenRefresh(request);
       }
     },
     parseRejected: async (response: Response) => {
-      const r = (await response.json() as ApiResponse<null>)
+      const r = (await response.json()) as ApiResponse<null>;
 
-      throw new ApiError(response.status, r)
+      // if (response.status === 401 && !this.#isPublicEndpoint(response.url)) {
+      //   this.#clearAuthTokens();
+      //   window.location.href = "/sign-in";
+      // }
+
+      throw new ApiError(response.status, r);
     },
   }));
 
   #retryStatus(statusCode: number): boolean {
-    return [401, 429, 500].includes(statusCode)
+    return [401, 429, 500, 502, 503, 504].includes(statusCode);
   }
 
-  async #refreshToken(response: Response, request: Request): Promise<void> {
-    if (response.status === 401 && this.#isPublicEndpoint(response.url)) {
-      const lastRefreshToken = localStorage.getItem(JWT_REFRESH_KEY)
-      if (lastRefreshToken) {
-        const { token } = await this.#performRefreshToken(lastRefreshToken);
-        localStorage.setItem(JWT_STORAGE_KEY, token);
-        request.headers.set("Authorization", `Bearer ${token}`);
+  async #handleTokenRefresh(request: Request): Promise<void> {
+    try {
+      const newToken = await this.#refreshToken();
+      if (newToken) {
+        request.headers.set("Authorization", `Bearer ${newToken}`);
       }
+    } catch (error) {
+      this.#clearAuthTokens();
+      throw error;
     }
   }
 
-  async #performRefreshToken(refreshToken: string): Promise<{ token: string }> {
-    const r = await fetch(`${BACKEND_API_URL}/auth${API_ENDPOINTS.AUTH.REFRESH_TOKEN}`, {
-      method: "POST",
-      headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ refreshToken })
-    })
-    const responseData = await r.json() as ApiResponse<{ token: string }>;
-    if (r.ok) {
-      const { data } = responseData
-      return data
+  async #refreshToken(): Promise<string> {
+    if (this.#isRefreshing && this.#refreshPromise) {
+      return await this.#refreshPromise;
     }
 
-    localStorage.removeItem(JWT_STORAGE_KEY)
-    localStorage.removeItem(JWT_REFRESH_KEY)
-    window.location.href = "/sign-in"
+    this.#isRefreshing = true;
+    this.#refreshPromise = this.#performRefreshToken();
 
-    throw new ApiError(r.status, responseData)
+    try {
+      const token = await this.#refreshPromise;
+      return token;
+    } finally {
+      this.#isRefreshing = false;
+      this.#refreshPromise = null;
+    }
+  }
+
+  async #performRefreshToken(): Promise<string> {
+    const refreshToken = localStorage.getItem(JWT_REFRESH_KEY);
+
+    if (!refreshToken) {
+      this.#clearAuthTokens();
+      throw new Error("No refresh token available");
+    }
+
+    try {
+      const response = await fetch(
+        `${BACKEND_API_URL}/auth${API_ENDPOINTS.AUTH.REFRESH_TOKEN}`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ refreshToken }),
+        },
+      );
+
+      const responseData = (await response.json()) as ApiResponse<{
+        token: string;
+        refreshToken?: string;
+      }>;
+
+      if (response.ok && responseData.data) {
+        const { token, refreshToken: newRefreshToken } = responseData.data;
+
+        localStorage.setItem(JWT_STORAGE_KEY, token);
+
+        if (newRefreshToken) {
+          localStorage.setItem(JWT_REFRESH_KEY, newRefreshToken);
+        }
+
+        return token;
+      } else {
+        this.#clearAuthTokens();
+        window.location.href = "/sign-in";
+        throw new ApiError(response.status, responseData);
+      }
+    } catch (error) {
+      this.#clearAuthTokens();
+
+      if (error instanceof ApiError) {
+        window.location.href = "/sign-in";
+      }
+
+      throw error;
+    }
+  }
+
+  #clearAuthTokens(): void {
+    localStorage.removeItem(JWT_STORAGE_KEY);
+    localStorage.removeItem(JWT_REFRESH_KEY);
   }
 
   #isPublicEndpoint(url: string): boolean {
-    return ![
+    const publicEndpoints = [
       API_ENDPOINTS.AUTH.REQUEST_PREFIX + API_ENDPOINTS.AUTH.SIGN_IN,
       API_ENDPOINTS.AUTH.REQUEST_PREFIX + API_ENDPOINTS.AUTH.SIGN_UP,
       API_ENDPOINTS.AUTH.REQUEST_PREFIX + API_ENDPOINTS.AUTH.FORGOT_PASSWORD,
       API_ENDPOINTS.AUTH.REQUEST_PREFIX + "/reset-password",
       API_ENDPOINTS.AUTH.REQUEST_PREFIX + API_ENDPOINTS.AUTH.REFRESH_TOKEN,
-      API_ENDPOINTS.AUTH.REQUEST_PREFIX + API_ENDPOINTS.AUTH.CONFIRM_EMAIL
-    ].some((once) => url.includes(once))
+      API_ENDPOINTS.AUTH.REQUEST_PREFIX + API_ENDPOINTS.AUTH.CONFIRM_EMAIL,
+    ];
+
+    return publicEndpoints.some((endpoint) => url.includes(endpoint));
   }
 
   getToken(): string | null {
-    return localStorage.getItem(JWT_STORAGE_KEY)
+    return localStorage.getItem(JWT_STORAGE_KEY);
   }
 
+  isAuthenticated(): boolean {
+    return !!this.getToken();
+  }
+
+  logout(): void {
+    this.#clearAuthTokens();
+    window.location.href = "/sign-in";
+  }
 }

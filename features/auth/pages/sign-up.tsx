@@ -67,7 +67,7 @@ function SignUp() {
             <input
               {...register(
                 SignUpSchema.agreeTerms.name,
-                SignUpSchema.agreeTerms.rules
+                SignUpSchema.agreeTerms.rules,
               )}
               type={SignUpSchema.agreeTerms.type}
               className="checkbox checkbox-primary"
