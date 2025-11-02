@@ -1,4 +1,4 @@
-import { AdminServices } from "@/features/admin/pages";
+import AdminServices from "@/features/admin/pages/services";
 
 export function meta() {
   return [

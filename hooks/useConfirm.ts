@@ -1,4 +1,4 @@
-import { ConfirmContext } from "@/contexts";
+import { ConfirmContext } from "@/contexts/confirm-context";
 import type { Params } from "@/types";
 import { useCallback, useContext } from "react";
 

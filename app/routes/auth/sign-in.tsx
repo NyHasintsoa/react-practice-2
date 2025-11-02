@@ -1,4 +1,4 @@
-import { SignIn } from "@/features/auth/pages";
+import SignIn from "@/features/auth/pages/sign-in";
 
 export function meta() {
   return [

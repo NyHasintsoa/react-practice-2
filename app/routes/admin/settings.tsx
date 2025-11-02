@@ -1,4 +1,4 @@
-import { Settings } from "@/features/admin/pages";
+import Settings from "@/features/admin/pages/settings";
 
 export function meta() {
   return [

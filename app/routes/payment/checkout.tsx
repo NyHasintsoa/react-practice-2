@@ -1,4 +1,4 @@
-import { PaymentCheckout } from "@/features/payment/page";
+import PaymentCheckout from "@/features/payment/page/checkout";
 
 function PaymentCheckoutPage() {
   return (

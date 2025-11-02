@@ -2,11 +2,11 @@ import { FormControl, SubmitButton } from "@/components/forms";
 import { HardDriveUploadIcon, Image, Trash2Icon } from "lucide-react";
 import { useForm, type FieldValues } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ProfileUpdateSchema } from "../schemas";
 import { useAccount } from "@/hooks/useAccount";
 import { profileService } from "../services/settings/profile.service";
 import toast from "react-hot-toast";
 import type { ApiError } from "@/libs/utils";
+import { ProfileUpdateSchema } from "../schemas/profile-update.schema";
 
 function ProfileUpdateForm() {
   const { account, setAccount } = useAccount();

@@ -1,4 +1,4 @@
-import { PasswordUpdate } from "@/features/auth/pages";
+import PasswordUpdate from "@/features/auth/pages/password-update";
 
 export function meta() {
   return [

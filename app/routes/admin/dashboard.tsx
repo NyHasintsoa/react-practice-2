@@ -1,4 +1,4 @@
-import { Dashboard } from "@/features/admin/pages";
+import Dashboard from "@/features/admin/pages/dashboard";
 
 export function meta() {
   return [

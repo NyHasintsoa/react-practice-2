@@ -1,4 +1,4 @@
-import { Contact } from "@/features/home/page";
+import Contact from "@/features/home/page/contact";
 
 export function meta() {
   return [

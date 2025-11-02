@@ -1,4 +1,4 @@
-import { ListUsers } from "@/features/admin/pages/users";
+import ListUsers from "@/features/admin/pages/users/list";
 
 function ListUsersPage() {
   return <ListUsers />;

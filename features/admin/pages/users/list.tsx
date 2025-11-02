@@ -1,5 +1,5 @@
 import { PlusCircle, Search } from "lucide-react";
-import { TableUserRow } from "../../components/tables";
+import TableUserRow from "../../components/tables/table-user-row";
 
 function ListUsers() {
   return (

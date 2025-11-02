@@ -1,4 +1,4 @@
-import { ForgotPassword } from "@/features/auth/pages";
+import ForgotPassword from "@/features/auth/pages/forgot-password";
 
 export function meta() {
   return [

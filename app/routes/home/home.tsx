@@ -1,4 +1,4 @@
-import { Home } from "@/features/home/page";
+import Home from "@/features/home/page/home";
 
 export function meta() {
   return [

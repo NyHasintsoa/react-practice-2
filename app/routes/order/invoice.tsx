@@ -1,4 +1,4 @@
-import { OrderInvoice } from "@/features/order/page";
+import OrderInvoice from "@/features/order/page/invoice";
 
 function OrderInvoicePage() {
   return <OrderInvoice />;

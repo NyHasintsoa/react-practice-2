@@ -1,1 +1,0 @@
-export { ProfileUpdateSchema } from "./profile-update.schema";

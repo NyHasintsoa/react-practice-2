@@ -1,10 +1,10 @@
 import { FormControl, SubmitButton } from "@/components/forms";
 import { useForm, type FieldValues } from "react-hook-form";
 import { Link } from "react-router";
-import { SignUpSchema } from "../schemas";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useAuth } from "@/hooks/useAuth";
-import { SsoSection } from "../components";
+import { SignUpSchema } from "../schemas/sign-up.schema";
+import SsoSection from "../components/sso-section";
 
 function SignUp() {
   const {
@@ -67,7 +67,7 @@ function SignUp() {
             <input
               {...register(
                 SignUpSchema.agreeTerms.name,
-                SignUpSchema.agreeTerms.rules,
+                SignUpSchema.agreeTerms.rules
               )}
               type={SignUpSchema.agreeTerms.type}
               className="checkbox checkbox-primary"

@@ -1,10 +1,10 @@
 import { useForm, type FieldValues } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { SignInSchema } from "../schemas";
 import { FormControl, SubmitButton } from "@/components/forms";
 import { Link } from "react-router";
 import { useAuth } from "@/hooks/useAuth";
-import { SsoSection } from "../components";
+import { SignInSchema } from "../schemas/sign-in.schema";
+import SsoSection from "../components/sso-section";
 
 function SignIn() {
   const {
