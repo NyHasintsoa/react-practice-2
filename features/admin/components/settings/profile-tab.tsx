@@ -1,4 +1,4 @@
-import useConfirm from "@/hooks/useConfirm";
+import { useConfirm } from "@/hooks/useConfirm";
 import { MessageCircleWarning, UserRoundXIcon } from "lucide-react";
 import ProfileUpdateForm from "../profile-update-form";
 

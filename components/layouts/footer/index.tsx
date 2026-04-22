@@ -53,7 +53,7 @@ function Footer() {
           <div className="mt-5 sm:mt-12 grid gap-y-2 sm:gap-y-0 sm:flex sm:justify-between sm:items-center">
             <div className="flex flex-wrap justify-between items-center gap-2">
               <p className="text-sm text-gray-400">
-                © 2025 DigitalSuite. All rights reserved.
+                © {new Date().getFullYear()} DigitalSuite. All rights reserved.
               </p>
             </div>
             {/* End Col */}

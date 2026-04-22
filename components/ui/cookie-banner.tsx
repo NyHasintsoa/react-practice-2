@@ -1,149 +1,119 @@
+import { useCookies } from "@/hooks/useCookies";
+import { cn } from "@/libs/utils";
 import { X } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 
 function CookieBanner() {
+  const { isVisible, setIsVisible } = useCookies();
+
+  const closeCookieCard = () => {
+    setIsVisible(false);
+  };
+
   return (
-    <>
-      <div className="hidden fixed bottom-0 end-0 z-60 sm:max-w-sm w-full mx-auto p-6">
-        {/* Card */}
-        <div className="p-4 bg-white/60 backdrop-blur-lg rounded-xl shadow-2xl">
-          <div className="flex justify-between gap-x-5">
-            <div className="grow">
-              <h2 className="font-semibold text-gray-800">Cookie Settings</h2>
-            </div>
-            <button
-              type="button"
-              className="cursor-pointer inline-flex rounded-full p-2 text-gray-500 hover:bg-white focus:outline-hidden"
+    <AnimatePresence>
+      {isVisible && (
+        <>
+          <motion.div
+            className={cn(
+              "fixed bottom-0 end-0 z-60 sm:max-w-sm w-full mx-auto p-6"
+            )}
+            initial={{ opacity: 0, y: 100, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 100, scale: 0.9 }}
+            transition={{ duration: 0.2 }}
+          >
+            {/* Card */}
+            <motion.div
+              className="p-4 bg-white/60 backdrop-blur-lg rounded-xl shadow-2xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.1, duration: 0.15 }}
             >
-              <span className="sr-only">Dismiss</span>
-              <X className="shrink-0 size-4" />
-            </button>
-          </div>
-          <p className="mt-2 text-sm text-gray-800">
-            We use cookies to improve your experience and for marketing. Visit
-            our&nbsp;
-            <a
-              className="inline-flex items-center gap-x-1.5 text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium"
-              href="#"
-            >
-              Cookies Policy
-            </a>
-            &nbsp; to learn more.
-          </p>
-          <div className="mt-5 mb-2 w-full flex gap-x-2">
-            <div className="grid w-full">
-              <button
-                type="button"
-                className="btn text-sm font-medium rounded-lg border-transparent bg-blue-600 text-white hover:bg-blue-700"
+              <div className="flex justify-between gap-x-5">
+                <div className="grow">
+                  <h2 className="font-semibold text-gray-800">
+                    Cookie Settings
+                  </h2>
+                </div>
+                <motion.button
+                  type="button"
+                  onClick={closeCookieCard}
+                  className="cursor-pointer inline-flex rounded-full p-2 text-gray-500 hover:bg-white focus:outline-hidden"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <span className="sr-only">Dismiss</span>
+                  <X className="shrink-0 size-4" />
+                </motion.button>
+              </div>
+              <motion.p
+                className="mt-2 text-sm text-gray-800"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15, duration: 0.15 }}
               >
-                Allow all
-              </button>
-            </div>
-            <div className="grid w-full">
-              <button
-                type="button"
-                className="btn text-sm font-medium rounded-lg border-transparent bg-blue-600 text-white hover:bg-blue-700"
+                We use cookies to improve your experience and for marketing.
+                Visit our&nbsp;
+                <a
+                  className="inline-flex items-center gap-x-1.5 text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium"
+                  href="#"
+                >
+                  Cookies Policy
+                </a>
+                &nbsp; to learn more.
+              </motion.p>
+              <motion.div
+                className="mt-5 mb-2 w-full flex gap-x-2"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.15 }}
               >
-                Reject all
-              </button>
-            </div>
-          </div>
-        </div>
-        {/* End Card */}
-      </div>
-      <svg
-        className="-z-1 absolute bottom-0 end-0"
-        width={273}
-        height={250}
-        viewBox="0 0 273 250"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <g clipPath="url(#clip0_1727_230)">
-          <path
-            d="M274.983 42.5186C261.682 42.5186 248.926 47.8596 239.521 57.3668C230.116 66.874 224.833 79.7685 224.833 93.2137C224.833 106.659 230.116 119.553 239.521 129.061C248.926 138.568 261.682 143.909 274.983 143.909L274.983 120.374C267.857 120.374 261.023 117.512 255.984 112.419C250.945 107.325 248.114 100.417 248.114 93.2137C248.114 86.0103 250.945 79.1021 255.984 74.0085C261.023 68.915 267.857 66.0535 274.983 66.0535L274.983 42.5186Z"
-            fill="#3B82F6"
-          />
-          <path
-            d="M274.982 0C250.405 -2.94804e-07 226.835 9.82069 209.456 27.3016C192.077 44.7826 182.314 68.4918 182.314 93.2136C182.314 117.935 192.077 141.645 209.456 159.126C226.835 176.606 250.405 186.427 274.982 186.427L274.982 143.153C261.815 143.153 249.187 137.892 239.876 128.526C230.566 119.161 225.335 106.458 225.335 93.2136C225.335 79.9688 230.566 67.2664 239.876 57.9009C249.187 48.5354 261.815 43.274 274.982 43.274L274.982 0Z"
-            fill="#1D4ED8"
-          />
-          <circle
-            cx="214.475"
-            cy="222.95"
-            r="59.962"
-            transform="rotate(180 214.475 222.95)"
-            stroke="#1E40AF"
-            strokeWidth="3.27065"
-          />
-          <circle
-            cx="214.476"
-            cy="222.95"
-            r="49.0598"
-            transform="rotate(180 214.476 222.95)"
-            stroke="#1E40AF"
-            strokeWidth="3.27065"
-          />
-          <circle
-            cx="214.475"
-            cy="222.95"
-            r="39.2478"
-            transform="rotate(180 214.475 222.95)"
-            stroke="#1E40AF"
-            strokeWidth="3.27065"
-          />
-          <circle
-            cx="214.476"
-            cy="222.949"
-            r="28.3457"
-            transform="rotate(180 214.476 222.949)"
-            stroke="#1E40AF"
-            strokeWidth="3.27065"
-          />
-          <circle
-            cx="214.475"
-            cy="222.95"
-            r="17.4435"
-            transform="rotate(180 214.475 222.95)"
-            stroke="#1E40AF"
-            strokeWidth="3.27065"
-          />
-          <circle
-            cx="214.476"
-            cy="222.949"
-            r="7.63152"
-            transform="rotate(180 214.476 222.949)"
-            stroke="#3B82F6"
-            strokeWidth="3.27065"
-          />
-          <rect
-            x="193.216"
-            y="180.976"
-            width="55.6011"
-            height="40.338"
-            transform="rotate(180 193.216 180.976)"
-            fill="#1E40AF"
-          />
-          <path
-            d="M137.615 235.487L137.615 179.886L193.216 179.886L137.615 235.487Z"
-            fill="#1D4ED8"
-          />
-          <path
-            d="M53.3108 199.749L108.476 110.517L163.642 199.749H53.3108Z"
-            stroke="#1D4ED8"
-            strokeWidth="2.18043"
-          />
-          <path
-            d="M65.9582 91L123.08 182.578H8.83672L65.9582 91Z"
-            fill="#1D4ED8"
-          />
-        </g>
-        <defs>
-          <clipPath id="clip0_1727_230">
-            <rect width={273} height={250} fill="white" />
-          </clipPath>
-        </defs>
-      </svg>
-    </>
+                <div className="grid w-full">
+                  <motion.button
+                    type="button"
+                    className="btn text-sm font-medium rounded-lg border-transparent bg-blue-600 text-white hover:bg-blue-700"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Allow all
+                  </motion.button>
+                </div>
+                <div className="grid w-full">
+                  <motion.button
+                    type="button"
+                    className="btn text-sm font-medium rounded-lg border-transparent bg-blue-600 text-white hover:bg-blue-700"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Reject all
+                  </motion.button>
+                </div>
+              </motion.div>
+            </motion.div>
+            {/* End Card */}
+          </motion.div>
+
+          <motion.svg
+            className="-z-1 absolute bottom-0 end-0"
+            width={273}
+            height={250}
+            viewBox="0 0 273 250"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.1, duration: 0.2 }}
+          >
+            <defs>
+              <clipPath id="clip0_1727_230">
+                <rect width={273} height={250} fill="white" />
+              </clipPath>
+            </defs>
+          </motion.svg>
+        </>
+      )}
+    </AnimatePresence>
   );
 }
 

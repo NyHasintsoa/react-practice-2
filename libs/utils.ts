@@ -12,6 +12,10 @@ export const wait = (duration: number = 1000) => {
   });
 };
 
+export function createArrayFromNumber(n: number): Array<unknown> {
+  return Array.from({ length: n }, (_, i) => i);
+}
+
 export class ApiError extends Error {
   statusCode: number;
   data: ApiResponse<unknown>;

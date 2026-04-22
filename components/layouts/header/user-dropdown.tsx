@@ -37,7 +37,11 @@ function UserDropdown() {
               </Link>
             </li>
             <li>
-              <button type="button" onClick={logout}>
+              <button
+                type="button"
+                className="hover:bg-red-500/40"
+                onClick={logout}
+              >
                 <LogOut className="shrink-0 mt-0.5 size-4" />
                 Log out
               </button>

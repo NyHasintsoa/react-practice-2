@@ -1,19 +1,19 @@
-import DashboardLayout from "@/features/admin/components/dashboard-layout";
+import AdminLayout from "@/features/admin/components/admin-layout";
 import { useAccount } from "@/hooks/useAccount";
 import { Navigate, Outlet, useLocation } from "react-router";
 
-function AdminLayout() {
+function AdminPageLayout() {
   const { isAdmin } = useAccount();
   const location = useLocation();
 
   if (isAdmin)
     return (
-      <DashboardLayout>
+      <AdminLayout>
         <Outlet />
-      </DashboardLayout>
+      </AdminLayout>
     );
 
   return <Navigate to={"/"} state={{ from: location }} replace />;
 }
 
-export default AdminLayout;
+export default AdminPageLayout;

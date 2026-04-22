@@ -13,7 +13,7 @@ export enum AuthStatus {
   Guest,
 }
 
-function useAuth() {
+export function useAuth() {
   const { account, setAccount } = useAccountStore();
   const navigate = useNavigate();
 
@@ -123,5 +123,3 @@ function useAuth() {
     isAuthenticated: account != null,
   };
 }
-
-export { useAuth };

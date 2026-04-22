@@ -10,6 +10,7 @@ function Header() {
     { title: "Home", href: "/" },
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
+    { title: "Blog", href: "/blog" },
   ];
 
   return (
@@ -31,7 +32,7 @@ function Header() {
                     className={cn(
                       pathname === item.href
                         ? "bg-primary text-white"
-                        : "text-base-content hover:text-primary transition-colors",
+                        : "text-base-content hover:text-primary transition-colors"
                     )}
                   >
                     {item.title}

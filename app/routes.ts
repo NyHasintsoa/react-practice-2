@@ -13,6 +13,10 @@ export default [
     route("contact", "routes/home/contact.tsx"),
   ]),
 
+  layout("routes/blog/layout.tsx", [
+    route("/blog", "routes/blog/home.tsx"),
+  ]),
+
   /** Authentication Routes */
   layout("routes/auth/layout.tsx", [
     route("sign-in", "routes/auth/sign-in.tsx"),

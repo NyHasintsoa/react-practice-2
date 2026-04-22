@@ -2,7 +2,7 @@ import { ConfirmContext } from "@/contexts/confirm-context";
 import type { Params } from "@/types";
 import { useCallback, useContext } from "react";
 
-function useConfirm() {
+export function useConfirm() {
   const { confirmRef } = useContext(ConfirmContext);
 
   return {
@@ -14,5 +14,3 @@ function useConfirm() {
     ),
   };
 }
-
-export default useConfirm;

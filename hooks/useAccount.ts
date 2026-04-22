@@ -1,7 +1,7 @@
 import { UserRoles } from "@/configs/enums";
 import { useAuth } from "./useAuth";
 
-function useAccount() {
+export function useAccount() {
   const { account, setAccount } = useAuth();
 
   if (!account) {
@@ -11,9 +11,6 @@ function useAccount() {
   return {
     account,
     setAccount,
-    // isAdmin: account.roles.includes(UserRoles.ROLE_ADMIN)
-    isAdmin: account.roles.includes(UserRoles.ROLE_USER),
+    isAdmin: account.roles.includes(UserRoles.ROLE_ADMIN)
   };
 }
-
-export { useAccount };
